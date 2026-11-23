@@ -1,0 +1,53 @@
+import { Link } from 'react-router-dom'
+import { ArrowUp } from 'lucide-react'
+import Logo from './Logo.jsx'
+import { brand, pillars } from '../data.js'
+
+const links = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Solutions', to: '/solutions' },
+  { label: 'Education', to: '/education' },
+  { label: 'Why Exora', to: '/why' },
+  { label: 'Contact', to: '/contact' },
+]
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container footer__grid">
+        <div className="footer__brand">
+          <Logo />
+          <p>{brand.tagline}</p>
+          <p className="footer__small">We are a business solutions, technology and consulting company.</p>
+        </div>
+
+        <div className="footer__col">
+          <h4>Explore</h4>
+          {links.map((link) => <Link to={link.to} key={link.to}>{link.label}</Link>)}
+        </div>
+
+        <div className="footer__col footer__col--wide">
+          <h4>Solution Pillars</h4>
+          <div className="footer__pillars">
+            {pillars.map((pillar) => <Link to="/solutions" key={pillar.number}>{pillar.short}</Link>)}
+          </div>
+        </div>
+
+        <div className="footer__col">
+          <h4>Call Us</h4>
+          {brand.phones.map((phone) => (
+            <a href={`tel:${phone.replace(/\s/g, '')}`} key={phone}>{phone}</a>
+          ))}
+          <button className="footer__back" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            Back to top <ArrowUp size={14} />
+          </button>
+        </div>
+      </div>
+      <div className="container footer__bottom">
+        <span>© {new Date().getFullYear()} Exora Solutions. All rights reserved.</span>
+        <span>Designed around the Exora brand identity.</span>
+      </div>
+    </footer>
+  )
+}

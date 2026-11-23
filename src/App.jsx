@@ -1,24 +1,33 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import PageLoader from './components/PageLoader.jsx'
 import Header from './components/Header.jsx'
-import Hero from './components/Hero.jsx'
-import Marquee from './components/Marquee.jsx'
-import About from './components/About.jsx'
-import Stats from './components/Stats.jsx'
-import Pillars, { PillarModal } from './components/Pillars.jsx'
-import Spotlight from './components/Spotlight.jsx'
-import WhyUs from './components/WhyUs.jsx'
-import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import Home from './pages/Home.jsx'
+import About from './pages/About.jsx'
+import Solutions from './pages/Solutions.jsx'
+import Education from './pages/Education.jsx'
+import Why from './pages/Why.jsx'
+import Contact from './pages/Contact.jsx'
+import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
-  const [ready, setReady] = useState(false)
-  const [pillar, setPillar] = useState(null)
+  const location = useLocation()
+  const [booting, setBooting] = useState(true)
+  const [rendered, setRendered] = useState(location)
+  const [navigating, setNavigating] = useState(false)
   const [showTop, setShowTop] = useState(false)
 
-  const finishLoading = useCallback(() => setReady(true), [])
-  const closePillar = useCallback(() => setPillar(null), [])
+  useEffect(() => {
+    if (location.key !== rendered.key) setNavigating(true)
+  }, [location, rendered])
+
+  const finishNavigation = useCallback(() => {
+    setRendered(location)
+    window.scrollTo(0, 0)
+    setNavigating(false)
+  }, [location])
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 700)
@@ -28,20 +37,26 @@ export default function App() {
 
   return (
     <>
-      {!ready && <PageLoader onDone={finishLoading} />}
-      <Header ready={ready} />
-      <main>
-        <Hero ready={ready} />
-        <Marquee />
-        <About />
-        <Stats />
-        <Pillars onOpen={setPillar} />
-        <Spotlight onOpen={setPillar} />
-        <WhyUs />
-        <Contact />
+      {booting && <PageLoader key="boot" duration={2100} onDone={() => setBooting(false)} />}
+      {navigating && (
+        <PageLoader key={location.key} compact duration={900} onDone={finishNavigation} />
+      )}
+
+      <Header ready={!booting} />
+
+      <main className="page-enter" key={rendered.key}>
+        <Routes location={rendered}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/solutions" element={<Solutions />} />
+          <Route path="/education" element={<Education />} />
+          <Route path="/why" element={<Why />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
+
       <Footer />
-      <PillarModal pillar={pillar} onClose={closePillar} />
 
       <button
         className={`back-top ${showTop ? 'back-top--show' : ''}`}

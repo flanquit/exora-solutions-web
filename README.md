@@ -1,6 +1,19 @@
 # Exora Solutions — Website
 
-A modern, responsive React + Vite website built from the **Company Profile.pdf** in this folder. All company copy, the seven solution pillars, service lists, reasons to partner, tagline and telephone numbers are used as-is from the profile.
+A modern, multi-page React + Vite website built from the **Company Profile.pdf** in this folder. All company copy, the seven solution pillars with their full service lists, the reasons to partner, tagline and telephone numbers are used as-is from the profile.
+
+## Pages (client-side routed)
+
+| Route | Page |
+| --- | --- |
+| `/` | Home — animated hero slideshow with HD video, pillar teaser cards, stats |
+| `/about` | About — company position statement, visual story, stats |
+| `/solutions` | Solutions — seven interactive pillar cards with service detail dialogs |
+| `/education` | Education — video feature and learning solution groups |
+| `/why` | Why Exora — five reasons to partner |
+| `/contact` | Contact — enquiry form and phone numbers |
+
+Every page load and page navigation shows a clean animated loader (brand mark, progress line and percentage), with a faster compact version between routes. Navigation uses React Router, so page changes are instant and scroll resets to the top.
 
 ## Brand identity
 
@@ -15,11 +28,10 @@ Colours were sampled directly from the logo and cover artwork in the company pro
 
 ## Features
 
-- Animated page loader with brand mark, progress counter and curtain transition
-- Full-screen hero slideshow with a looping HD office video, animated Ken Burns image slides, progress indicators, pause/play, arrow and keyboard navigation
-- Seven interactive solution pillar cards with full service lists in accessible detail dialogs
-- Video spotlight for Education Technology & Learning Solutions
-- Scroll-triggered reveals, animated statistics, sticky header, mobile menu, back-to-top
+- Animated page loader on first load and on every route change
+- Full-screen hero slideshow with a looping HD office video, Ken Burns image slides, progress indicators, pause/play, arrows and keyboard navigation
+- Seven solution pillar cards with full service lists in accessible detail dialogs
+- Scroll-triggered reveals, animated statistics, sticky header, active nav states, mobile menu and back-to-top
 - Enquiry form (front-end demo — connect it to your email/CRM to receive submissions)
 
 ## Images & video

@@ -9,7 +9,6 @@ const links = [
   { label: 'Solutions', to: '/solutions' },
   { label: 'Education', to: '/education' },
   { label: 'Why Exora', to: '/why' },
-  { label: 'Contact', to: '/contact' },
 ]
 
 export default function Header({ ready }) {

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ArrowUp } from 'lucide-react'
+import { ArrowUp, Mail, Phone } from 'lucide-react'
+import WhatsAppIcon from './WhatsAppIcon.jsx'
 import Logo from './Logo.jsx'
 import { brand, pillars } from '../data.js'
 
@@ -36,10 +37,18 @@ export default function Footer() {
 
         <div className="footer__col">
           <h4>Get in touch</h4>
-          {brand.phones.map((phone) => (
-            <a href={`tel:${phone.replace(/\s/g, '')}`} key={phone}>{phone}</a>
-          ))}
-          <a href={`mailto:${brand.email}`}>{brand.email}</a>
+          <a className="footer__contact" href={`tel:${brand.phones[0].replace(/\s/g, '')}`}>
+            <span className="footer__contact-icon"><Phone size={15} /></span>
+            <span>{brand.phones[0]}</span>
+          </a>
+          <a className="footer__contact" href={`https://wa.me/263772228926?text=${encodeURIComponent('Hello Exora Solutions, I would like to enquire about your services.')}`} target="_blank" rel="noopener noreferrer">
+            <span className="footer__contact-icon footer__contact-icon--wa"><WhatsAppIcon size={15} /></span>
+            <span>{brand.phones[1]}</span>
+          </a>
+          <a className="footer__contact" href={`mailto:${brand.email}`}>
+            <span className="footer__contact-icon"><Mail size={15} /></span>
+            <span>{brand.email}</span>
+          </a>
           <button className="footer__back" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             Back to top <ArrowUp size={14} />
           </button>

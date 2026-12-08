@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowUpRight, CheckCircle2, Mail, MessageSquareText, Phone, Send } from 'lucide-react'
+import WhatsAppIcon from './WhatsAppIcon.jsx'
 import Reveal from './Reveal.jsx'
 import { brand, pillars } from '../data.js'
 
@@ -7,15 +8,25 @@ export default function Contact({ withHeading = true }) {
   const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
-  const [form, setForm] = useState({ name: '', email: '', company: '', service: '', message: '', _gotcha: '' })
+  const [form, setForm] = useState({ name: '', email: '', company: '', services: [], message: '', _gotcha: '' })
 
   const update = (e) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+
+  const toggleService = (service) => {
+    setForm((prev) => ({
+      ...prev,
+      services: prev.services.includes(service)
+        ? prev.services.filter((s) => s !== service)
+        : [...prev.services, service],
+    }))
+  }
 
   const submit = async (e) => {
     e.preventDefault()
     setError('')
     setSending(true)
     try {
+      const selectedServices = form.services.length ? form.services.join(', ') : 'Not specified'
       const res = await fetch('https://formsubmit.co/ajax/consult@exorasol.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -23,9 +34,9 @@ export default function Contact({ withHeading = true }) {
           name: form.name,
           email: form.email,
           company: form.company || 'Not provided',
-          service: form.service || 'Not specified',
+          services: selectedServices,
           message: form.message,
-          _subject: `Exora website enquiry: ${form.service || 'General enquiry'}`,
+          _subject: `Exora website enquiry: ${form.services[0] || 'General enquiry'}${form.services.length > 1 ? ` (+${form.services.length - 1} more)` : ''}`,
           _template: 'table',
           _captcha: 'false',
           _gotcha: form._gotcha,
@@ -60,17 +71,29 @@ export default function Contact({ withHeading = true }) {
 
           <Reveal delay={120}>
             <div className="contact__lines">
-              <p className="section-label">CALL US</p>
-              {brand.phones.map((phone) => (
-                <a className="contact__phone" key={phone} href={`tel:${phone.replace(/\s/g, '')}`}>
-                  <span className="contact__phone-icon"><Phone size={18} /></span>
-                  {phone}
-                  <ArrowUpRight size={17} />
-                </a>
-              ))}
+              <p className="section-label">GET IN TOUCH</p>
+              <a className="contact__phone" href={`tel:${brand.phones[0].replace(/\s/g, '')}`}>
+                <span className="contact__phone-icon"><Phone size={18} /></span>
+                <span className="contact__phone-text">
+                  <small>Call us</small>
+                  {brand.phones[0]}
+                </span>
+                <ArrowUpRight size={17} />
+              </a>
+              <a className="contact__phone" href={`https://wa.me/263772228926?text=${encodeURIComponent('Hello Exora Solutions, I would like to enquire about your services.')}`} target="_blank" rel="noopener noreferrer">
+                <span className="contact__phone-icon contact__phone-icon--wa"><WhatsAppIcon size={18} /></span>
+                <span className="contact__phone-text">
+                  <small>WhatsApp</small>
+                  {brand.phones[1]}
+                </span>
+                <ArrowUpRight size={17} />
+              </a>
               <a className="contact__phone" href={`mailto:${brand.email}`}>
                 <span className="contact__phone-icon"><Mail size={18} /></span>
-                {brand.email}
+                <span className="contact__phone-text">
+                  <small>Email us</small>
+                  {brand.email}
+                </span>
                 <ArrowUpRight size={17} />
               </a>
             </div>
@@ -98,7 +121,7 @@ export default function Contact({ withHeading = true }) {
             <form className="contact__form" onSubmit={submit}>
               <div className="contact__form-head">
                 <h3>Tell us what you need</h3>
-                <p>Start a conversation with one partner.</p>
+                <p>Pick the solutions you’re interested in — we’ll handle the rest.</p>
               </div>
               <div className="field-row">
                 <label className="field">
@@ -114,15 +137,31 @@ export default function Contact({ withHeading = true }) {
                 <span>Organization</span>
                 <input name="company" value={form.company} onChange={update} placeholder="Company or institution" />
               </label>
-              <label className="field">
-                <span>Solution of interest</span>
-                <select name="service" value={form.service} onChange={update}>
-                  <option value="">Select a solution pillar</option>
-                  {pillars.map((pillar) => (
-                    <option key={pillar.number} value={pillar.short}>{pillar.short}</option>
-                  ))}
-                </select>
-              </label>
+              <div className="field">
+                <div className="field__label-row">
+                  <span>Solutions of interest</span>
+                  <span className="field__hint">{form.services.length ? `${form.services.length} selected` : 'Pick one or more'}</span>
+                </div>
+                <div className="service-picks" role="group" aria-label="Solutions of interest">
+                  {pillars.map((pillar) => {
+                    const active = form.services.includes(pillar.short)
+                    return (
+                      <button
+                        key={pillar.number}
+                        type="button"
+                        className={`service-pick ${active ? 'service-pick--active' : ''}`}
+                        onClick={() => toggleService(pillar.short)}
+                        aria-pressed={active}
+                      >
+                        <span className="service-pick__check" aria-hidden="true">
+                          {active ? '✓' : '+'}
+                        </span>
+                        <span className="service-pick__text">{pillar.short}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
               <label className="field">
                 <span>Your message *</span>
                 <textarea name="message" value={form.message} onChange={update} rows="4" placeholder="Tell us about your organization and goals" required />

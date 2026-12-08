@@ -35,10 +35,11 @@ export default function Footer() {
         </div>
 
         <div className="footer__col">
-          <h4>Call Us</h4>
+          <h4>Get in touch</h4>
           {brand.phones.map((phone) => (
             <a href={`tel:${phone.replace(/\s/g, '')}`} key={phone}>{phone}</a>
           ))}
+          <a href={`mailto:${brand.email}`}>{brand.email}</a>
           <button className="footer__back" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             Back to top <ArrowUp size={14} />
           </button>

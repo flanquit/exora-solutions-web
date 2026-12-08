@@ -32,30 +32,32 @@ export default function Header({ ready }) {
   const close = () => setOpen(false)
 
   return (
-    <header className={`header ${scrolled ? 'header--solid' : ''} ${ready ? 'header--ready' : ''}`}>
-      <div className="container header__inner">
-        <Logo onClick={close} />
+    <>
+      <header className={`header ${scrolled ? 'header--solid' : ''} ${ready ? 'header--ready' : ''}`}>
+        <div className="container header__inner">
+          <Logo onClick={close} />
 
-        <nav className="nav" aria-label="Main navigation">
-          {links.map((link) => (
-            <NavLink key={link.to} to={link.to} end={link.to === '/'}>{link.label}</NavLink>
-          ))}
-        </nav>
+          <nav className="nav" aria-label="Main navigation">
+            {links.map((link) => (
+              <NavLink key={link.to} to={link.to} end={link.to === '/'}>{link.label}</NavLink>
+            ))}
+          </nav>
 
-        <Link className="btn btn--small btn--orange header__cta" to="/contact">
-          Let's Talk <ArrowUpRight size={16} strokeWidth={2.2} />
-        </Link>
+          <Link className="btn btn--small btn--orange header__cta" to="/contact">
+            Let's Talk <ArrowUpRight size={16} strokeWidth={2.2} />
+          </Link>
 
-        <button
-          className="menu-toggle"
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
+          <button
+            className="menu-toggle"
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </header>
 
       <div className={`mobile-nav ${open ? 'mobile-nav--open' : ''}`} aria-hidden={!open}>
         <button className="mobile-nav__backdrop" type="button" aria-label="Close menu" onClick={close} tabIndex={open ? 0 : -1} />
@@ -82,6 +84,6 @@ export default function Header({ ready }) {
           </div>
         </div>
       </div>
-    </header>
+    </>
   )
 }

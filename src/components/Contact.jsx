@@ -1,17 +1,46 @@
 import { useState } from 'react'
-import { ArrowUpRight, CheckCircle2, MessageSquareText, Phone, Send } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Mail, MessageSquareText, Phone, Send } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import { brand, pillars } from '../data.js'
 
 export default function Contact({ withHeading = true }) {
   const [sent, setSent] = useState(false)
-  const [form, setForm] = useState({ name: '', email: '', company: '', service: '', message: '' })
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  const [form, setForm] = useState({ name: '', email: '', company: '', service: '', message: '', _gotcha: '' })
 
   const update = (e) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
-    setSent(true)
+    setError('')
+    setSending(true)
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/consult@exorasol.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          company: form.company || 'Not provided',
+          service: form.service || 'Not specified',
+          message: form.message,
+          _subject: `Exora website enquiry: ${form.service || 'General enquiry'}`,
+          _template: 'table',
+          _captcha: 'false',
+          _gotcha: form._gotcha,
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || (data.success !== 'true' && data.success !== true)) {
+        throw new Error(data.message || 'Unable to send your enquiry right now.')
+      }
+      setSent(true)
+    } catch (err) {
+      setError('Could not send right now. Please email us directly at consult@exorasol.com.')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -39,6 +68,11 @@ export default function Contact({ withHeading = true }) {
                   <ArrowUpRight size={17} />
                 </a>
               ))}
+              <a className="contact__phone" href={`mailto:${brand.email}`}>
+                <span className="contact__phone-icon"><Mail size={18} /></span>
+                {brand.email}
+                <ArrowUpRight size={17} />
+              </a>
             </div>
           </Reveal>
 
@@ -55,8 +89,8 @@ export default function Contact({ withHeading = true }) {
             <div className="contact__success">
               <CheckCircle2 size={54} strokeWidth={1.4} />
               <h3>Thank you, {form.name.split(' ')[0] || 'there'}.</h3>
-              <p>Your enquiry has been captured. Our team will be in touch shortly about your integrated solution.</p>
-              <button className="btn btn--purple" type="button" onClick={() => { setSent(false); setForm({ name: '', email: '', company: '', service: '', message: '' }) }}>
+              <p>Your enquiry has been sent to <strong>consult@exorasol.com</strong>. Our team will be in touch shortly about your integrated solution.</p>
+              <button className="btn btn--purple" type="button" onClick={() => { setSent(false); setError(''); setForm({ name: '', email: '', company: '', service: '', message: '', _gotcha: '' }) }}>
                 Send another enquiry
               </button>
             </div>
@@ -93,10 +127,11 @@ export default function Contact({ withHeading = true }) {
                 <span>Your message *</span>
                 <textarea name="message" value={form.message} onChange={update} rows="4" placeholder="Tell us about your organization and goals" required />
               </label>
-              <button className="btn btn--orange contact__submit" type="submit">
-                Send Enquiry <Send size={17} />
+              <input type="text" name="_gotcha" value={form._gotcha} onChange={update} style={{display:'none'}} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              {error && <p className="contact__error" role="alert">{error}</p>}
+              <button className="btn btn--orange contact__submit" type="submit" disabled={sending}>
+                {sending ? 'Sending...' : 'Send Enquiry'} <Send size={17} />
               </button>
-              <p className="contact__note">Demo form — connect it to your email or CRM to receive submissions.</p>
             </form>
           )}
         </Reveal>

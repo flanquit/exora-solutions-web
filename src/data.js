@@ -6,6 +6,7 @@ export const brand = {
   tagline: 'ONE PARTNER. MULTIPLE SOLUTIONS. MEASURABLE RESULTS.',
   promise: 'Whichever pillar you start with, every engagement is delivered under one promise.',
   phones: ['+263 773 108 707', '+263 772 228 926'],
+  email: 'consult@exorasol.com',
 }
 
 export const slides = [

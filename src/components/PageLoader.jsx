@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 
-export default function PageLoader({ onDone, duration = 2000, compact = false }) {
+export default function PageLoader({ onDone, onReveal, duration = 2000, compact = false }) {
   const [progress, setProgress] = useState(0)
   const [leaving, setLeaving] = useState(false)
   const doneRef = useRef(false)
+  const revealRef = useRef(false)
 
   useEffect(() => {
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const start = performance.now()
     let frame
+    let leaveTimer
 
     const finish = () => {
       if (doneRef.current) return
@@ -17,8 +19,23 @@ export default function PageLoader({ onDone, duration = 2000, compact = false })
       document.body.style.overflow = previous
       onDone?.()
     }
+
+    const reveal = () => {
+      if (revealRef.current) return
+      revealRef.current = true
+      setLeaving(true)
+      onReveal?.()
+      leaveTimer = window.setTimeout(finish, 520)
+    }
+
     // Fallback for background tabs where requestAnimationFrame may be throttled.
-    const fallback = window.setTimeout(finish, duration + 1600)
+    const fallback = window.setTimeout(() => {
+      if (!revealRef.current) {
+        revealRef.current = true
+        onReveal?.()
+      }
+      finish()
+    }, duration + 1600)
 
     const tick = (now) => {
       const t = Math.min((now - start) / duration, 1)
@@ -26,17 +43,17 @@ export default function PageLoader({ onDone, duration = 2000, compact = false })
       if (t < 1) {
         frame = requestAnimationFrame(tick)
       } else {
-        setLeaving(true)
-        window.setTimeout(finish, 520)
+        reveal()
       }
     }
     frame = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(frame)
       window.clearTimeout(fallback)
+      window.clearTimeout(leaveTimer)
       document.body.style.overflow = previous
     }
-  }, [duration, onDone])
+  }, [duration, onDone, onReveal])
 
   return (
     <div

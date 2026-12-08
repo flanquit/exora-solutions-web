@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import PageLoader from './components/PageLoader.jsx'
@@ -15,19 +15,28 @@ import NotFound from './pages/NotFound.jsx'
 export default function App() {
   const location = useLocation()
   const [booting, setBooting] = useState(true)
+  const [ready, setReady] = useState(false)
   const [rendered, setRendered] = useState(location)
   const [navigating, setNavigating] = useState(false)
   const [showTop, setShowTop] = useState(false)
+  const targetRef = useRef(location)
 
   useEffect(() => {
+    targetRef.current = location
     if (location.key !== rendered.key) setNavigating(true)
-  }, [location, rendered])
+  }, [location, rendered.key])
+
+  const finishBootReveal = useCallback(() => setReady(true), [])
+  const finishBootDone = useCallback(() => setBooting(false), [])
+
+  const revealNavigation = useCallback(() => {
+    setRendered(targetRef.current)
+    window.scrollTo(0, 0)
+  }, [])
 
   const finishNavigation = useCallback(() => {
-    setRendered(location)
-    window.scrollTo(0, 0)
     setNavigating(false)
-  }, [location])
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 700)
@@ -37,12 +46,12 @@ export default function App() {
 
   return (
     <>
-      {booting && <PageLoader key="boot" duration={2100} onDone={() => setBooting(false)} />}
+      {booting && <PageLoader key="boot" duration={2100} onReveal={finishBootReveal} onDone={finishBootDone} />}
       {navigating && (
-        <PageLoader key={location.key} compact duration={900} onDone={finishNavigation} />
+        <PageLoader key={location.key} compact duration={900} onReveal={revealNavigation} onDone={finishNavigation} />
       )}
 
-      <Header ready={!booting} />
+      <Header ready={ready} />
 
       <main className="page-enter" key={rendered.key}>
         <Routes location={rendered}>

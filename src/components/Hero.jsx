@@ -80,6 +80,7 @@ export default function Hero({ ready }) {
           {slides.map((slide, i) =>
             i === active ? (
               <div className={`hero__copy hero__copy--${slide.theme}`} key={slide.id}>
+                <img className="hero__icon" src="/favicon.png" alt="" aria-hidden="true" />
                 <p className="hero__eyebrow"><span />{slide.eyebrow}</p>
                 <h1>
                   {slide.title.map((line, idx) => (

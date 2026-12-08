@@ -57,19 +57,29 @@ export default function Header({ ready }) {
         </button>
       </div>
 
-      <div className={`mobile-nav ${open ? 'mobile-nav--open' : ''}`}>
-        <div className="mobile-nav__inner">
-          <Logo compact onClick={close} />
+      <div className={`mobile-nav ${open ? 'mobile-nav--open' : ''}`} aria-hidden={!open}>
+        <button className="mobile-nav__backdrop" type="button" aria-label="Close menu" onClick={close} tabIndex={open ? 0 : -1} />
+        <div className="mobile-nav__panel">
+          <div className="mobile-nav__head">
+            <Logo compact onClick={close} />
+            <button className="mobile-nav__close" type="button" onClick={close} aria-label="Close menu">
+              <X size={22} />
+            </button>
+          </div>
           <nav aria-label="Mobile navigation">
             {links.map((link, i) => (
               <NavLink key={link.to} to={link.to} end={link.to === '/'} onClick={close} style={{ '--i': i }}>
-                <span>0{i + 1}</span> {link.label}
+                <span className="mobile-nav__num">0{i + 1}</span>
+                <span className="mobile-nav__label">{link.label}</span>
               </NavLink>
             ))}
+          </nav>
+          <div className="mobile-nav__cta">
             <Link className="btn btn--orange" to="/contact" onClick={close}>
               Let's Talk <ArrowUpRight size={17} />
             </Link>
-          </nav>
+            <p className="mobile-nav__tagline">ONE PARTNER. MULTIPLE SOLUTIONS. MEASURABLE RESULTS.</p>
+          </div>
         </div>
       </div>
     </header>

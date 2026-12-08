@@ -46,7 +46,7 @@ export default function Footer() {
       </div>
       <div className="container footer__bottom">
         <span>© {new Date().getFullYear()} Exora Solutions. All rights reserved.</span>
-        <span>Designed around the Exora brand identity.</span>
+        <span>Designed by <a href="https://dialthegeeks.co.zw" target="_blank" rel="noopener noreferrer">Dial the Geeks</a></span>
       </div>
     </footer>
   )

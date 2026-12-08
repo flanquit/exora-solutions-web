@@ -47,8 +47,7 @@ export default function PageLoader({ onDone, duration = 2000, compact = false })
     >
       <div className="loader__halo" aria-hidden="true" />
       <div className="loader__inner">
-        <div className="loader__mark" aria-hidden="true"><span /></div>
-        <img className="loader__logo" src="/images/logo.png" alt="Exora Solutions" />
+        <img className="loader__icon" src="/favicon.png" alt="Exora Solutions" />
         {!compact && <p className="loader__tagline">ONE PARTNER. MULTIPLE SOLUTIONS. MEASURABLE RESULTS.</p>}
         <div className="loader__track"><span className="loader__fill" style={{ width: `${progress}%` }} /></div>
         <div className="loader__meta">

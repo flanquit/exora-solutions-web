@@ -12,6 +12,7 @@ export default function PageHero({ eyebrow, title, accent, description, image, c
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link><span>/</span><span>{crumb || title}</span>
           </nav>
+          <img className="page-hero__icon" src="/favicon.png" alt="" aria-hidden="true" />
           <p className="eyebrow eyebrow--light"><span className="eyebrow__line" /> {eyebrow}</p>
           <h1>{title} {accent && <span className="text-gradient">{accent}</span>}</h1>
           {description && <p className="page-hero__desc">{description}</p>}

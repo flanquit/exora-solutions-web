@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react'
 import { slides } from '../data.js'
+import useMobileMedia from '../useMobileMedia.js'
 
 const SLIDE_TIME = 7000
 
@@ -9,6 +10,8 @@ export default function Hero({ ready }) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const videoRef = useRef(null)
+  const isMobile = useMobileMedia()
+  const heroVideo = isMobile ? '/videos/office-team-mobile.mp4' : '/videos/office-team.mp4'
 
   const go = useCallback((next) => {
     setActive((prev) => (next + slides.length) % slides.length)
@@ -54,7 +57,7 @@ export default function Hero({ ready }) {
               <video
                 ref={videoRef}
                 className="hero__video"
-                src={slide.media.src}
+                src={heroVideo}
                 poster={slide.media.poster}
                 autoPlay
                 muted

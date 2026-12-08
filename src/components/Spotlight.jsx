@@ -1,14 +1,16 @@
 import { ArrowUpRight, Play } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import { pillars } from '../data.js'
+import useMobileMedia from '../useMobileMedia.js'
 
 export default function Spotlight({ onOpen, withHeading = true }) {
   const education = pillars[4]
+  const isMobile = useMobileMedia()
   return (
     <section className="spotlight">
       <video
         className="spotlight__video"
-        src="/videos/students.mp4"
+        src={isMobile ? '/videos/students-mobile.mp4' : '/videos/students.mp4'}
         poster="/images/4050318.jpg"
         autoPlay
         muted

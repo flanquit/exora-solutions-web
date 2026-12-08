@@ -58,16 +58,19 @@ export default function Header({ ready }) {
       </div>
 
       <div className={`mobile-nav ${open ? 'mobile-nav--open' : ''}`}>
-        <nav aria-label="Mobile navigation">
-          {links.map((link, i) => (
-            <NavLink key={link.to} to={link.to} end={link.to === '/'} onClick={close} style={{ '--i': i }}>
-              <span>0{i + 1}</span> {link.label}
-            </NavLink>
-          ))}
-          <Link className="btn btn--orange" to="/contact" onClick={close}>
-            Let's Talk <ArrowUpRight size={17} />
-          </Link>
-        </nav>
+        <div className="mobile-nav__inner">
+          <Logo compact onClick={close} />
+          <nav aria-label="Mobile navigation">
+            {links.map((link, i) => (
+              <NavLink key={link.to} to={link.to} end={link.to === '/'} onClick={close} style={{ '--i': i }}>
+                <span>0{i + 1}</span> {link.label}
+              </NavLink>
+            ))}
+            <Link className="btn btn--orange" to="/contact" onClick={close}>
+              Let's Talk <ArrowUpRight size={17} />
+            </Link>
+          </nav>
+        </div>
       </div>
     </header>
   )

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import {
   BriefcaseBusiness, ChartNoAxesCombined, Cpu, GraduationCap,
@@ -33,7 +34,7 @@ export function PillarModal({ pillar, onClose }) {
   if (!pillar) return null
   const Icon = icons[pillar.icon]
 
-  return (
+  return createPortal(
     <div className="modal" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
       <div className="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <button className="modal__close" type="button" onClick={onClose} aria-label="Close details"><X size={20} /></button>
@@ -66,7 +67,8 @@ export function PillarModal({ pillar, onClose }) {
           </Link>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 

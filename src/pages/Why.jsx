@@ -4,8 +4,14 @@ import PageHero from '../components/PageHero.jsx'
 import WhyUs from '../components/WhyUs.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { brand } from '../data.js'
+import usePageMeta from '../usePageMeta.js'
 
 export default function Why() {
+  usePageMeta({
+    title: 'Why Choose Exora',
+    description: 'Why organizations choose Exora Solutions: one partner, integrated services, compliance-first delivery, scalable support, and measurable results.',
+    path: '/why',
+  })
   return (
     <div className="page">
       <PageHero

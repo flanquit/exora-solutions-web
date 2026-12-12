@@ -6,10 +6,16 @@ import Spotlight from '../components/Spotlight.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { PillarModal } from '../components/Pillars.jsx'
 import { pillars } from '../data.js'
+import usePageMeta from '../usePageMeta.js'
 
 export default function Education() {
   const [selected, setSelected] = useState(null)
   const education = pillars[4]
+  usePageMeta({
+    title: 'Education Technology & Learning Solutions',
+    description: 'Exora Solutions supports schools, training institutions, colleges and universities with digital teaching skills, technology adoption, and interactive learning environments.',
+    path: '/education',
+  })
 
   return (
     <div className="page">

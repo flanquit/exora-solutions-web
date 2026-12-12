@@ -5,8 +5,14 @@ import Reveal from '../components/Reveal.jsx'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { positionStatement } from '../data.js'
+import usePageMeta from '../usePageMeta.js'
 
 export default function AboutPage() {
+  usePageMeta({
+    title: 'About Us',
+    description: 'Learn about Exora Solutions — one partner delivering multiple business, technology and consulting solutions with measurable results.',
+    path: '/about',
+  })
   return (
     <div className="page">
       <PageHero

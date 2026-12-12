@@ -4,6 +4,7 @@ import Hero from '../components/Hero.jsx'
 import Marquee from '../components/Marquee.jsx'
 import Stats from '../components/Stats.jsx'
 import Reveal from '../components/Reveal.jsx'
+import usePageMeta from '../usePageMeta.js'
 
 const cards = [
   {
@@ -33,6 +34,11 @@ const cards = [
 ]
 
 export default function Home() {
+  usePageMeta({
+    title: 'Business Solutions, Technology & Consulting',
+    description: 'Exora Solutions helps organizations improve operational efficiency, financial management, workforce productivity, digital transformation, compliance, and educational innovation through integrated professional services.',
+    path: '/',
+  })
   return (
     <>
       <Hero ready />

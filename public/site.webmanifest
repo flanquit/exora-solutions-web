@@ -1,0 +1,17 @@
+{
+  "name": "Exora Solutions",
+  "short_name": "Exora",
+  "description": "One Partner. Multiple Solutions. Measurable Results.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#100a24",
+  "theme_color": "#513F95",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

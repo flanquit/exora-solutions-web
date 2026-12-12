@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
+import { useEffect } from 'react'
 
 export default function NotFound() {
+  useEffect(() => {
+    document.title = 'Page Not Found | Exora Solutions'
+    let robots = document.head.querySelector('meta[name="robots"]')
+    if (robots) robots.setAttribute('content', 'noindex, nofollow')
+    return () => { if (robots) robots.setAttribute('content', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1') }
+  }, [])
   return (
     <div className="page not-found">
       <div className="container">

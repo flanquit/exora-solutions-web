@@ -5,9 +5,15 @@ import Reveal from '../components/Reveal.jsx'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { pillars, brand } from '../data.js'
+import usePageMeta from '../usePageMeta.js'
 
 export default function Solutions() {
   const [selected, setSelected] = useState(null)
+  usePageMeta({
+    title: 'Business Solutions & Services',
+    description: 'Explore Exora Solutions\' seven solution pillars: business operations, finance, HR, technology, education, compliance, and communications.',
+    path: '/solutions',
+  })
 
   return (
     <div className="page">
